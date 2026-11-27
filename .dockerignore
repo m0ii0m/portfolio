@@ -1,0 +1,13 @@
+.env
+.env.*
+.docker-data/
+.git
+.github
+node_modules/
+dist/
+.astro/
+docker-compose*.yml
+Dockerfile
+.dockerignore
+*.log
+.DS_Store

@@ -21,3 +21,6 @@ pnpm-debug.log*
 # os
 .DS_Store
 Thumbs.db
+
+# docker local
+.docker-data/
