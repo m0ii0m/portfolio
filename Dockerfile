@@ -1,23 +1,17 @@
 # Stage 1: Build the Astro project
-FROM node:lts-alpine AS build
+FROM node:24.22.3-alpine3.24 AS build
 
 WORKDIR /app
 
-COPY package.json package-lock.json* ./
-RUN npm install
+COPY package.json package-lock.json ./
+RUN npm ci
 
 COPY . .
 RUN npm run build
 
-# Stage 2: Serve with Nginx
-FROM nginx:alpine
+# Stage 2: Serve the static build with unprivileged Nginx (listens on 8080)
+FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24
 
-# Copy the build output from the previous stage
 COPY --from=build /app/dist /usr/share/nginx/html
 
-# Optional: Add custom nginx config if needed, but default is often fine for static
-# COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-EXPOSE 80
-
-CMD ["nginx", "-g", "daemon off;"]
+EXPOSE 8080

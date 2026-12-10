@@ -1,9 +1,13 @@
+# docker-compose.yml — LOCAL
+# Run: docker compose up --build   ->   http://localhost:8080
+# Server twin: docker-compose.prod.yml (same services, internal ports,
+# variables and mount paths: every change goes into both files).
 services:
   portfolio:
     build: .
     container_name: portfolio
     ports:
-      - "127.0.0.1:8080:80"
+      - "127.0.0.1:8080:8080"
     networks:
       - internal
 
