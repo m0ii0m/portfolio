@@ -1,8 +1,13 @@
+// @ts-check
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
-import react from '@astrojs/react';
+import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [tailwind(), react()],
+  // Astro 7 defaults to 'jsx', which drops the spaces between inline elements
+  // (e.g. "chez <a>IDM</a>" renders as "chezIDM"). Keep the Astro 6 behaviour.
+  compressHTML: true,
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });

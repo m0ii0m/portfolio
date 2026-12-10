@@ -4,7 +4,7 @@ My developer portfolio: a static page presenting my background and my projects, 
 
 Live: https://moiiom.fr
 
-Stack: [Astro](https://astro.build) (static site), Tailwind CSS, IBM Plex fonts. In production, the build is served by Nginx (`nginx-unprivileged` image).
+Stack: [Astro](https://astro.build) 7 (static site), Tailwind CSS 4, IBM Plex fonts. In production, the build is served by Nginx (`nginx-unprivileged` image).
 
 ## Run locally
 
@@ -16,7 +16,7 @@ docker compose up --build
 
 The site is available at http://localhost:8080.
 
-Without Docker, for development (Node 24):
+Without Docker, for development (Node 26):
 
 ```bash
 npm ci
