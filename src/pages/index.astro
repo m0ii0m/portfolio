@@ -1,116 +1,237 @@
 ---
 import '../styles/global.css';
-import { Gamepad2, LayoutTemplate, Github, Linkedin, Mail } from 'lucide-react';
 
+const gh = (repo: string) => `https://github.com/m0ii0m/${repo}`;
+
+// context : cadre du projet — demo : URL en ligne (vide s'il n'y en a pas) — repo : lien GitHub
 const projects = [
   {
-    title: "Clicker Game",
-    description: "",
-    url: "https://clicker.moiiom.fr",
-    icon: Gamepad2,
-    color: "text-purple-400"
+    title: "Pixel City",
+    context: "École puis perso · 2025–2026",
+    description:
+      "Jeu incrémental de construction de ville en vue isométrique : chaque clic rapporte des ressources, réinvesties dans des bâtiments qui produisent en continu. Le projet est né d'un module DevOps (un cluster K3s sur AWS alimenté par une pipeline CI/CD), puis je l'ai repris seul pour enrichir le jeu et le migrer sur mon propre serveur.",
+    highlights: [
+      "Front Vue 3 organisé en composables (état du jeu, sauvegarde, rendu de la ville), API Flask, persistance dans Redis.",
+      "Améliorations passives et de clic, combos, bonus, progression hors ligne calculée au retour du joueur.",
+      "Export et import des sauvegardes, signées pour détecter les modifications manuelles.",
+      "Pipeline GitHub Actions : tests pytest, puis build et publication des images sur Docker Hub avant le déploiement Docker.",
+    ],
+    demo: "https://clicker.moiiom.fr",
+    repo: gh("clicker"),
+    tags: ["Vue 3", "Flask", "Redis", "Docker", "GitHub Actions"],
   },
   {
-    title: "Site",
+    title: "Quiz App",
+    context: "École · projet à trois · 2025",
+    description:
+      "Application de quiz complète : les joueurs répondent à une série de questions et retrouvent leur score dans un classement, tandis qu'un espace administrateur protégé permet de gérer le contenu.",
+    highlights: [
+      "API REST Flask : questions, participations et classement, routes d'administration protégées par JWT.",
+      "Interface Vue 3 avec Vue Router : parcours du quiz, page de résultats, back-office (création, édition, suppression de questions, upload d'images).",
+      "API et front conteneurisés séparément, avec un Dockerfile de production dédié pour le front.",
+    ],
+    demo: "https://quiz.moiiom.fr",
+    repo: gh("quiz-app"),
+    tags: ["Vue 3", "Flask", "JWT", "SQLite", "Docker"],
+  },
+  {
+    title: "Music Bot",
+    context: "Projet perso · 2026",
+    description:
+      "Bot Discord de lecture musicale en salon vocal. Le bot gère les commandes et l'interface, tandis que le décodage et la diffusion audio sont délégués à un serveur Lavalink, déployé à ses côtés.",
+    highlights: [
+      "Commandes slash /play (avec suggestions pendant la saisie), /queue, /skip, /loop, /pause…",
+      "Panneau « en cours de lecture » avec image de progression générée et boutons de contrôle.",
+      "Mode AutoPlay qui enchaîne sur un titre similaire quand la file d'attente se vide.",
+      "Stack Docker Compose (bot + Lavalink) avec images épinglées en production, image publiée sur Docker Hub.",
+    ],
+    demo: "",
+    repo: gh("music-bot"),
+    tags: ["TypeScript", "discord.js", "Lavalink", "Docker"],
+  },
+  {
+    title: "Forteresse",
+    context: "Projet perso · 2026",
+    description:
+      "Bot Discord développé pour l'état-major d'un clan Clash Royale. Il suit la guerre de clans en cours via l'API officielle Supercell, identifie les joueurs qui n'ont pas joué leurs combats du jour et les mentionne directement sur Discord.",
+    highlights: [
+      "Liaison entre comptes Clash Royale et membres Discord, stockée en base SQLite.",
+      "Rappel quotidien automatique (heure et fuseau configurables, anti-doublon) ou à la demande.",
+      "Gestion des droits : commandes réservées aux administrateurs du clan.",
+      "Architecture asynchrone en cogs discord.py, livrée en image Docker avec healthcheck.",
+    ],
+    demo: "",
+    repo: gh("Forteresse-Bot"),
+    tags: ["Python", "discord.py", "SQLite", "Docker"],
+  },
+  {
+    title: "Moteur de rendu OpenGL",
+    context: "ESIEE Paris · binôme · 2026",
+    description:
+      "Moteur de rendu 3D temps réel en OpenGL moderne, qui réunit dans une même architecture la gestion des matrices côté CPU, une caméra orbitale interactive et un pipeline d'éclairage direct et indirect.",
+    highlights: [
+      "Chargement de modèles OBJ avec matériaux, calcul des normales lorsqu'elles sont absentes.",
+      "Éclairage Blinn-Phong par fragment, environment mapping sur cubemap, approximation de Fresnel-Schlick.",
+      "Rendu hors écran (FBO) avec post-traitements, skybox, texture procédurale générée par compute shader.",
+      "Pipeline colorimétrique linéaire avec correction gamma.",
+    ],
+    demo: "",
+    repo: gh("computer-graphics"),
+    tags: ["C++", "OpenGL 4.3", "GLSL"],
+  },
+  {
+    title: "Fragma Void",
+    context: "ESIEE Paris · binôme · 2026",
+    description:
+      "Jeu d'exploration contemplative et de puzzles spatiaux en réalité virtuelle : le joueur incarne un astronaute solitaire qui parcourt les vestiges d'une civilisation disparue, à travers plusieurs zones aux mécaniques distinctes.",
+    highlights: [
+      "Développé sous Unity (URP) pour Meta Quest 2, jouable en autonome depuis le casque.",
+      "Interactions physiques aux contrôleurs et puzzles de lumière et de perspective.",
+      "Confort VR : rotation par paliers (snap turning) pour limiter la cinétose.",
+      "Optimisation pour le Quest 2 : occlusion culling et éclairage précalculé.",
+    ],
+    demo: "https://drive.moiiom.fr/d/s/18Ou9aGAuVOaEJNSC04aPqnQoY8iq9ye/CnvNxUNBPw5ECJX5oxCEFh2emVrn5z1c-i7FALWjdOQ0",
+    demoLabel: "vidéo & APK",
+    repo: gh("Fragma-Void"),
+    tags: ["Unity", "C#", "VR", "Meta Quest 2"],
+  },
+  {
+    title: "Site statique",
+    context: "",
     description: "",
-    url: "https://static.moiiom.fr",
-    icon: LayoutTemplate,
-    color: "text-emerald-400"
-  }
+    highlights: [],
+    demo: "https://static.moiiom.fr",
+    repo: "",
+    tags: ["site"],
+  },
 ];
+
+const links = [
+  { label: "GitHub", href: "https://github.com/m0ii0m" },
+  { label: "LinkedIn", href: "" },
+  { label: "contact@moiiom.fr", href: "mailto:contact@moiiom.fr" },
+].filter((l) => l.href);
+
+const domain = (url: string) => new URL(url).host;
 ---
 
-<html lang="fr" class="scroll-smooth">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-    <meta name="description" content="Portfolio de Ludovic" />
-		<title>Mon Portfolio | Ludovic</title>
-	</head>
-	<body class="bg-gray-950 text-gray-100 min-h-screen selection:bg-indigo-500/30">
-    <!-- Hero Section -->
-    <section class="min-h-[80vh] flex flex-col justify-center items-center text-center px-4 py-20 bg-gradient-to-b from-gray-900 to-gray-950">
-      <div class="space-y-6 max-w-3xl mx-auto">
-        <div class="inline-block p-1 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 mb-4 animate-fade-in">
-          <div class="bg-gray-950 rounded-full p-4">
-             <span class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-pink-400">
-               Portfolio
-             </span>
-          </div>
-        </div>
-        
-        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
-          Développeur <span class="text-indigo-400">Fullstack</span> & <span class="text-pink-400">DevOps</span>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="Ludovic — développeur fullstack et DevOps." />
+    <title>Ludovic — développeur fullstack & DevOps</title>
+  </head>
+  <body>
+    <div class="mx-auto max-w-3xl px-6 py-16 md:py-24">
+      <header class="flex items-baseline justify-between font-mono text-sm text-muted">
+        <span>moiiom.fr</span>
+        <nav class="flex gap-5">
+          <a href="#projets" class="hover:text-ink">projets</a>
+          <a href="#contact" class="hover:text-ink">contact</a>
+        </nav>
+      </header>
+
+      <section class="mt-24 md:mt-32">
+        <h1 class="text-4xl md:text-5xl font-semibold tracking-tight leading-tight">
+          Ludovic.<br />
+          <span class="text-muted font-normal">Développeur fullstack et DevOps.</span>
         </h1>
-        
-        <p class="text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
-          Produit avec <span class="text-orange-400 font-semibold">Astro</span>, stylisé avec <span class="text-cyan-400 font-semibold">Tailwind</span>, et déployé avec <span class="text-blue-400 font-semibold">Docker</span>.
-        </p>
-
-        <div class="flex gap-4 justify-center mt-8">
-           <a href="#projets" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-all transform hover:scale-105 shadow-lg shadow-indigo-500/20">
-             Voir mes projets
-           </a>
-           <a href="mailto:contact@moiiom.fr" class="px-8 py-3 bg-gray-800 hover:bg-gray-700 text-gray-200 font-medium rounded-lg transition-all border border-gray-700">
-             Me contacter
-           </a>
+        <div class="mt-8 max-w-xl space-y-4 text-lg leading-relaxed">
+          <p>
+            Je suis en dernière année d'école d'ingénieur à ESIEE Paris, filière Informatique
+            et Applications, option 3D &amp; technologies des médias, en alternance chez
+            <a href="https://www.idmgroup.com/" target="_blank" rel="noopener noreferrer" class="underline decoration-rule underline-offset-4 hover:decoration-accent">IDM</a>,
+            qui gère notamment des sites de dictionnaires en ligne de référence. J'y fais partie de l'équipe publicité, chargée de la monétisation
+            de ces sites, où je m'occupe du projet data autour des publicités diffusées, développé
+            en Python et déployé sur Kubernetes.
+          </p>
+          <p>
+            J'aime suivre un projet de bout en bout&nbsp;: concevoir l'interface, écrire l'API,
+            puis le mettre en production moi-même. J'administre mon propre serveur, sur lequel
+            je déploie mes applications avec Docker, Traefik et GitHub Actions.
+          </p>
+          <p class="text-muted">
+            Ma formation m'a aussi amené vers le rendu 3D et la réalité virtuelle, que l'on
+            retrouve dans une partie des projets ci-dessous.
+          </p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Projects Grid -->
-    <section id="projets" class="py-24 px-4 bg-gray-950">
-      <div class="max-w-6xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 relative">
-          <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">Mes Réalisations</span>
-          <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full"></div>
-        </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projects.map((project) => (
-            <div class="group relative bg-gray-900 border border-gray-800 rounded-2xl p-8 hover:border-gray-700 transition-all duration-300 hover:shadow-2xl hover:shadow-indigo-500/10 overflow-hidden">
-              <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              
-              <div class="relative z-10 flex flex-col h-full">
-                <div class="flex items-center gap-4 mb-6">
-                  <div class={`p-3 rounded-lg bg-gray-800 ring-1 ring-gray-700 group-hover:ring-gray-600 transition-all ${project.color}`}>
-                    <project.icon size={32} />
-                  </div>
-                  <h3 class="text-2xl font-bold text-white group-hover:text-indigo-300 transition-colors">{project.title}</h3>
+      <section id="projets" class="mt-24">
+        <h2 class="font-mono text-sm text-muted">Projets</h2>
+        <ul class="mt-4 border-t border-rule">
+          {projects.map((project, i) => (
+            <li class="grid grid-cols-[2.5rem_1fr] gap-x-2 border-b border-rule py-6">
+              <span class="pt-1 font-mono text-sm text-muted">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <h3 class="text-xl font-medium">
+                    <a
+                      href={project.demo || project.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="underline decoration-transparent decoration-2 underline-offset-4 transition-colors hover:decoration-accent"
+                    >
+                      {project.title}
+                    </a>
+                  </h3>
+                  <span class="flex gap-4 font-mono text-sm text-muted">
+                    {project.demo && (
+                      <a href={project.demo} target="_blank" rel="noopener noreferrer" class="hover:text-accent">
+                        {project.demoLabel ?? domain(project.demo)} ↗
+                      </a>
+                    )}
+                    {project.repo && (
+                      <a href={project.repo} target="_blank" rel="noopener noreferrer" class="hover:text-accent">
+                        code ↗
+                      </a>
+                    )}
+                  </span>
                 </div>
-
-                <p class="text-gray-400 text-lg mb-8 flex-grow leading-relaxed">
-                  {project.description}
-                </p>
-
-                <a 
-                  href={project.url} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center w-full sm:w-auto px-6 py-3 bg-gray-800 hover:bg-indigo-600 text-white font-medium rounded-lg transition-all duration-300 group-hover:translate-x-1"
-                >
-                  Visiter le site
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
-                </a>
+                {project.context && (
+                  <p class="mt-1 font-mono text-xs text-muted">{project.context}</p>
+                )}
+                {project.description && (
+                  <p class="mt-3 max-w-xl leading-relaxed">{project.description}</p>
+                )}
+                {project.highlights.length > 0 && (
+                  <ul class="mt-3 max-w-xl space-y-1 text-[0.95rem] leading-relaxed text-muted">
+                    {project.highlights.map((h) => (
+                      <li class="relative pl-4 before:absolute before:left-0 before:content-['–']">{h}</li>
+                    ))}
+                  </ul>
+                )}
+                <p class="mt-3 font-mono text-xs text-muted">{project.tags.join(' · ')}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
-      </div>
-    </section>
+        </ul>
+      </section>
 
-    <!-- Footer -->
-    <footer class="py-12 text-center text-gray-500 border-t border-gray-900 bg-gray-950">
-      <div class="flex justify-center gap-6 mb-8">
-        <a href="#" class="hover:text-indigo-400 transition-colors"><Github size={24} /></a>
-        <a href="#" class="hover:text-indigo-400 transition-colors"><Linkedin size={24} /></a>
-        <a href="#" class="hover:text-indigo-400 transition-colors"><Mail size={24} /></a>
-      </div>
-      <p>&copy; {new Date().getFullYear()} Mon Portfolio. Tous droits réservés.</p>
-    </footer>
-	</body>
+      <section class="mt-24">
+        <h2 class="font-mono text-sm text-muted">Ce site</h2>
+        <p class="mt-4 max-w-xl leading-relaxed">
+          Astro et Tailwind, empaqueté dans une image Docker, déployé par GitHub Actions
+          derrière Traefik. Le code est
+          <a href="https://github.com/m0ii0m/portfolio" class="underline decoration-rule underline-offset-4 hover:decoration-accent">sur GitHub</a>.
+        </p>
+      </section>
+
+      <footer id="contact" class="mt-24 border-t border-rule pt-6">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
+          {links.map((link) => (
+            <li>
+              <a href={link.href} class="underline decoration-rule underline-offset-4 hover:text-accent hover:decoration-accent">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 font-mono text-xs text-muted">© {new Date().getFullYear()} Ludovic</p>
+      </footer>
+    </div>
+  </body>
 </html>
