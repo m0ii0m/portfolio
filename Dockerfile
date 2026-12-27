@@ -1,5 +1,5 @@
 # Stage 1: Build the Astro project
-FROM node:26.14.0-alpine3.24 AS build
+FROM node:26.15.0-alpine3.24 AS build
 
 WORKDIR /app
 
